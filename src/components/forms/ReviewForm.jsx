@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import CustomInput from "../custom-input/CustomInput";
 import { Button, Form } from "react-bootstrap";
 import { useDispatch } from "react-redux";
@@ -12,13 +12,10 @@ export const ReviewForm = ({ borrow, setBurrow }) => {
   const handleOnSubmit = async (e) => {
     e.preventDefault();
 
-    // const [ratings, setRatings] = useState(1);
-
     const { _id, userId, bookId, userName, title, thumbnail } = borrow;
     const obj = {
       title,
       ...form,
-      //   ratings,
       burrowId: _id,
       userId,
       bookId,
@@ -51,13 +48,23 @@ export const ReviewForm = ({ borrow, setBurrow }) => {
         </div>
 
         <CustomInput
-          label="Message"
-          name="message"
+          label="Review"
+          name="review"
           type="text"
           as="textarea"
           required
           rows="5"
           placeholder="write your review here"
+          onChange={handleOnChange}
+        />
+
+        <CustomInput
+          label="Rating (1-5)"
+          name="ratings"
+          type="number"
+          min="1"
+          max="5"
+          placeholder="1-5"
           onChange={handleOnChange}
         />
 
