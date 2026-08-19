@@ -1,7 +1,7 @@
 import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
-import { Link, Links, Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { resetUser } from "../../features/users/userSlice";
 import { useDispatch, useSelector } from "react-redux";
 import logo from "../../assets/lmslogo.jpg";
@@ -33,7 +33,8 @@ export const Header = () => {
                   className="nav-link"
                   onClick={() => {
                     //clear local storage and session storage add it to user action
-
+                    sessionStorage.removeItem("accessJWT");
+                    localStorage.removeItem("refreshJWT");
                     //reset user store
                     dispatch(resetUser());
                     navigate("/");

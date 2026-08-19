@@ -1,8 +1,11 @@
 import React, { useEffect } from "react";
 import { UserLayout } from "../../components/layouts/UserLayout";
-import { Table } from "react-bootstrap";
+import { Button, Table } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
-import { getReviews } from "../../features/reviews/reviewAction";
+import {
+  getReviews,
+  updateReviewAction,
+} from "../../features/reviews/reviewAction";
 
 const Review = () => {
   const { allReviews } = useSelector((state) => state.reviewInfo);
@@ -25,7 +28,7 @@ const Review = () => {
             <th>Thumbnail</th>
             <th>Student Name</th>
             <th>Reviews</th>
-            <th>Delete</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -43,7 +46,25 @@ const Review = () => {
                 <h2>{item.review || "No review found for this book yet. "}</h2>
               </td>
               <td>
-                <button>Delete </button>
+                <Button
+                  variant="success"
+                  size="sm"
+                  className="me-2"
+                  onClick={() =>
+                    dispatch(updateReviewAction({ _id: item._id }))
+                  }
+                >
+                  Approve
+                </Button>
+                <Button
+                  variant="danger"
+                  size="sm"
+                  onClick={() =>
+                    dispatch(updateReviewAction({ _id: item._id }))
+                  }
+                >
+                  Reject
+                </Button>
               </td>
             </tr>
           ))}
