@@ -10,6 +10,7 @@ const Dashboard = () => {
   const { books } = useSelector((state) => state.bookInfo);
   const { borrows } = useSelector((state) => state.borrowInfo);
 
+  const availableCount = books?.filter((b) => b.isAvailable).length || 0;
   useEffect(() => {
     dispatch(setMenu("Dashboard"));
   }, []);
@@ -26,7 +27,7 @@ const Dashboard = () => {
                 {user?.lName}!
               </h3>
               <p className="mb-0 ">
-                Role:{" "}
+                Role:{"success"}
                 <Badge bg={user?.role === "admin" ? "danger" : " success"}>
                   {user?.role}
                 </Badge>
@@ -40,28 +41,27 @@ const Dashboard = () => {
 
       <Row className="mb-4 g-3">
         <Col md={4}>
-          <Card className="text-center shadow -sm border-0">
+          <Card className="text-center shadow-sm border-0">
             <Card.Body>
               <div className="fs-1"></div>
               <Card.Title> Total Books </Card.Title>
-              <h2 className="text- primary"> {books?.length || 0}</h2>
+              <h2 className="text-primary"> {books?.length || 0}</h2>
             </Card.Body>
           </Card>
         </Col>
         <Col md={4}>
-          <Card className="text - center shadow -s m border - 0 ">
+          <Card className="text-center shadow-sm border-0 ">
             <Card.Body>
-              <div className="fs- 1">My Borrows</div>
-              <h2 className="text - warning ">{borrows?.length || 0}</h2>
+              <div className="fs-1">My Borrows</div>
+              <h2 className="text-warning ">{borrows?.length || 0}</h2>
             </Card.Body>
           </Card>
         </Col>
         <Col md={4}>
-          <Card className="text - center shadow - sm border - 0">
+          <Card className="text-center shadow-sm border-0">
             <Card.Body>
-              <div className="fs-1 "></div>
               <Card.Title>Available Books </Card.Title>
-              <h2 ClassName="text- success"></h2>
+              <h2 ClassName="text-success"> {availableCount}</h2>
             </Card.Body>
           </Card>
         </Col>
@@ -96,8 +96,7 @@ const Dashboard = () => {
                               item.status === "returned" ? "success" : "warning"
                             }
                           >
-                            {" "}
-                            item.status
+                            {item.status}
                           </Badge>
                         </td>
                       </tr>
