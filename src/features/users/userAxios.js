@@ -21,7 +21,8 @@ export const createNewUserApi = (newUserObj) => {
   const apiObj = {
     method: "post",
     url: authEP + "/register",
-    isPrivate: true,
+    isPrivate: false,
+    showToast: true,
     data: newUserObj,
   };
 

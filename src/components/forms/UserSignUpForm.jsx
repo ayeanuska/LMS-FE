@@ -1,16 +1,12 @@
 import React from "react";
-import { userSingUpInputes } from "../../assets/form-data/userAuthInput.js";
+import { userSingUpInputes } from "../../assets/form-data/UserAuthInput.js";
 import useForm from "../../hooks/useForm";
 import { Form } from "react-bootstrap";
 import { Button } from "react-bootstrap";
 import CustomInput from "../custom-input/CustomInput.jsx";
-import { getSingleBookAction } from "../../features/books/bookAction.js";
-import { toast } from "react-toastify";
+
 import { useDispatch } from "react-redux";
-import {
-  getUserObj,
-  registerUserAction,
-} from "../../features/users/userAction.js";
+import { registerUserAction } from "../../features/users/userAction.js";
 import { useNavigate } from "react-router-dom";
 
 const UserSignUpForm = () => {
@@ -23,26 +19,12 @@ const UserSignUpForm = () => {
 
     const { confirmPassword, ...rest } = form;
 
-    if (confirmPassword !== rest.password)
+    if (confirmPassword !== rest.password) {
       return alert("Password do not match");
-
-    try {
-      // api call - signup api
-      dispatch(registerUserAction(form));
-
-      // Show success toast once signup is complete
-      toast.success("Sign up successful!");
-
-      //redirect to login page with 2s delay so that user can see the toast
-      setTimeout(() => navigate("/signin"), 2000);
-
-      return { status: "success", message: "Sign up successful!" };
-    } catch (error) {
-      console.log(error);
-
-      // Show error toast if something goes wrong
-      toast.error(error.message || "Signup failed. Please try again!");
-      return { status: "error", message: "Signup failed" };
+    }
+    const res = await dispatch(registerUserAction(rest));
+    if (res?.status === "success") {
+      navigate("/signin");
     }
   };
 

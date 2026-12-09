@@ -2,9 +2,8 @@ import { renewAccessJWT } from "../../helpers/axiosHelpers";
 import { createNewUserApi, fetchUserDetailApi, loginApi } from "./userAxios";
 import { setUser, setLoading } from "./userSlice";
 
-export const registerUserAction = (payload) => async (dispatch) => {
-  const res = await createNewUserApi(payload);
-  console.log(res);
+export const registerUserAction = (payload) => async () => {
+  return await createNewUserApi(payload);
 };
 
 export const loginAction = (form, navigate) => async (dispatch) => {
